@@ -70,15 +70,11 @@ wget https://mmseqs.com/foldseek/foldseek-osx-universal.tar.gz
 tar xvzf foldseek-osx-universal.tar.gz
 export PATH=$(pwd)/foldseek/bin/:$PATH
 ```
-
-
-(2) compiling the from source (see below), 
-
-(3) using bioconda
+(2) using bioconda
 ```
 conda install -c conda-forge -c bioconda foldseek
 ```
-
+(3) compiling the from source (see below), 
 
 #### Compile from source under Linux
 Compiling Foldseek from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile Foldseek `git`, `g++` (4.9 or higher) and `cmake` (2.8.12 or higher) are needed. Afterwards, the `foldseek` binary will be located in `build/bin/`.
