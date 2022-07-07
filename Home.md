@@ -1,0 +1,116 @@
+Table of Contents
+Foldseek User Guide
+==================
+<!--- TOC START -->
+-----------------
+- [Summary](#summary)
+- [System requirements](#system-requirements)
+- [Installation](#installation)
+- [Getting started](#getting-started)
+    - [Easy workflows](#easy-workflows)
+    - [Downloading databases](#downloading-databases)
+    - [Searching](#searching)
+- [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources)
+- [Frequently Asked Questions](#frequently-asked-questions)
+<!--- TOC END -->
+
+Summary
+-------
+
+
+System requirements
+-------------------
+
+
+Foldseek runs on modern UNIX operating systems and is tested on Linux
+and macOS. Additionally, we are providing a preview version for Windows.
+
+Foldseek takes advantage of multi-core systems through OpenMP and uses the SIMD capabilities of the system.
+Optimal performance requires a system supporting the AVX2 instruction set, however SSE4.1 and very old systems with SSE2 are also supported. It also supports the PPC64LE and ARM64 processor architectures, these require support for the AltiVec or NEON SIMD instruction sets, respectively. 
+
+To check if Foldseek supports your system execute the following commands, depending on your operating system:
+
+#### Check system requirements under Linux
+```
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+grep -q avx2 /proc/cpuinfo && echo "AVX2: Yes" || echo "AVX2: No"
+grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+# for very old systems which support neither SSE4.1 or AVX2
+grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
+```
+
+#### Check system requirements under macOS
+```
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
+sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+```
+
+
+Installation
+------------
+Foldseek can be installed for Linux or macOS 
+
+(1) downloading a statically compiled version 
+If your computer supports AVX2 use:
+```
+wget https://mmseqs.com/latest/foldseek-linux-avx2.tar.gz 
+tar xvzf mmseqs-linux-avx2.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+(2) compiling the from source (see below), 
+
+(3) using bioconda
+```
+conda install -c conda-forge -c bioconda foldseek
+```
+
+
+#### Compile from source under Linux
+Compiling Foldseek from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile Foldseek `git`, `g++` (4.9 or higher) and `cmake` (2.8.12 or higher) are needed. Afterwards, the `foldseek` binary will be located in `build/bin/`.
+
+```
+git clone https://github.com/steineggerlab/foldseek.git
+cd foldseek
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+make
+make install 
+export PATH=$(pwd)/bin/:$PATH
+```
+
+See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you compile Foldseek on a different system than the one where it will eventually reun.
+
+#### Compile from source under macOS
+
+##### Compiling under Clang
+To compile Foldseek with (Apple-)Clang you need to install either XCode or the Command Line Tools.
+You also need `libomp`. We recommend installing it using Homebrew:
+
+```
+brew install cmake libomp zlib bzip2
+```
+
+CMake currently does not correctly identify paths to `libomp`. Use the script in `util/build_osx.sh` to compile Foldseek.
+The resulting binary will be placed in OUTPUT_DIR/mmseqs.
+
+```
+./util/build_osx.sh PATH_TO_FOLDSEEK_REPO OUTPUT_DIR
+``` 
+
+##### Compiling using GCC
+
+Please install the following packages with Homebrew:
+
+```
+brew install cmake gcc@10 zlib bzip2
+```
+
+Use the following `cmake` call:
+```
+CC="gcc-10" CXX="g++-10" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+```
+
+
