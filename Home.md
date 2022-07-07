@@ -52,12 +52,25 @@ Installation
 Foldseek can be installed for Linux or macOS 
 
 (1) downloading a statically compiled version 
-If your computer supports AVX2 use:
+For Linux computer with supports AVX2 use:
 ```
-wget https://mmseqs.com/latest/foldseek-linux-avx2.tar.gz 
-tar xvzf mmseqs-linux-avx2.tar.gz
-export PATH=$(pwd)/mmseqs/bin/:$PATH
+wget https://mmseqs.com/foldseek/foldseek-linux-avx2.tar.gz
+tar xvzf foldseek-linux-avx2.tar.gz
+export PATH=$(pwd)/foldseek/bin/:$PATH
 ```
+Linux with SSE4.1
+```
+wget https://mmseqs.com/foldseek/foldseek-linux-sse41.tar.gz
+tar xvzf foldseek-linux-sse41.tar.gz
+export PATH=$(pwd)/foldseek/bin/:$PATH
+```
+macOS build (universal binary with SSE4.1/AVX2/M1 NEON)
+```
+wget https://mmseqs.com/foldseek/foldseek-osx-universal.tar.gz
+tar xvzf foldseek-osx-universal.tar.gz
+export PATH=$(pwd)/foldseek/bin/:$PATH
+```
+
 
 (2) compiling the from source (see below), 
 
