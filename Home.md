@@ -6,6 +6,7 @@ Foldseek User Guide
 - [Summary](#summary)
 - [System requirements](#system-requirements)
 - [Installation](#installation)
+    - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
     - [Easy workflows](#easy-workflows)
     - [Downloading databases](#downloading-databases)
@@ -114,12 +115,30 @@ The resulting binary will be placed in OUTPUT_DIR/mmseqs.
 Please install the following packages with Homebrew:
 
 ```
-brew install cmake gcc@10 zlib bzip2
+brew install cmake gcc@11 zlib bzip2
 ```
 
 Use the following `cmake` call:
 ```
-CC="gcc-10" CXX="g++-10" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-11" CXX="g++-11" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
+### Customizing compilation through CMake
+Most of the MMseqs2 [CMake options](https://github.com/soedinglab/MMseqs2/wiki#customizing-compilation-through-cmake) also apply to Foldseek, refer to MMseqs2's user guide for details.
 
+#### Enable Google Cloud Storage support for `createdb`
+
+Install the `google-cloud-cpp` package from [`vcpkg`](https://github.com/Microsoft/vcpkg):
+```
+git clone https://github.com/microsoft/vcpkg.git
+./vcpkg/bootstrap-vcpkg.sh
+./vcpkg/vcpkg install google-cloud-cpp
+```
+
+Foldseek can now be compiled with GCS support:
+```
+cd path-to-foldseek
+mkdir build && cd build
+cmake -DHAVE_GCS=1 -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake ..
+make -j $(nproc --all)
+```
