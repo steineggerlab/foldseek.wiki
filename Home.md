@@ -154,5 +154,5 @@ For example, Foldseek finds around the same number of FP and TP with a score of 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_light.png" alt="Relationship between score and probability in Foldseek" max-width="400px" max-height="400px" width="auto" height="auto">
+  <img src="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_light.png" alt="Relationship between score and probability in Foldseek" max-width="200px" max-height="200px" width="auto" height="auto">
 </picture>
