@@ -1,4 +1,3 @@
-Table of Contents
 Foldseek User Guide
 ==================
 <!--- TOC START -->
@@ -11,8 +10,8 @@ Foldseek User Guide
     - [Easy workflows](#easy-workflows)
     - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
-- [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources)
 - [Frequently Asked Questions](#frequently-asked-questions)
+    - [What is the hit probability?](#what-is-the-hit-probability)
 <!--- TOC END -->
 
 Summary
@@ -142,3 +141,13 @@ mkdir build && cd build
 cmake -DHAVE_GCS=1 -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake ..
 make -j $(nproc --all)
 ```
+
+Frequently Asked Questions
+--------------------------
+
+#### What is the hit probability?
+
+To provide the user an easy to interpret measure how significant hits are, Foldseek estimates the probability of true positives (i.e. query and target are homologous) for each hit from the structural bit score.
+The probability is the fraction of TP hits (same superfamily) from TP and FP (not same fold) hits found at the score on average.
+For this, we estimate the bit score distributions of TP and FP hits. Both score distributions were fitted on SCOPe40.
+For example, Foldseek finds around the same number of FP and TP with a score of 51 in SCOPe40, the resulting probability for a hit with score 51 is thus 50\%.
