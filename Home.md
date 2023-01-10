@@ -153,6 +153,6 @@ For this, we estimate the bit score distributions of TP and FP hits. Both score 
 For example, Foldseek finds around the same number of FP and TP with a score of 51 in SCOPe40, the resulting probability for a hit with score 51 is thus 50\%.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steineggerlab/foldseek/wiki/resources/foldseek_score_vs_prob_dark.png">
-  <img src="https://raw.githubusercontent.com/steineggerlab/foldseek/wiki/resources/foldseek_score_vs_prob_light.png" alt="Relationship between score and probability in Foldseek" max-width="400px" max-height="400px" width="auto" height="auto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_light.png" alt="Relationship between score and probability in Foldseek" max-width="400px" max-height="400px" width="auto" height="auto">
 </picture>
