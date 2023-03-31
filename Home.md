@@ -147,10 +147,11 @@ Frequently Asked Questions
 
 #### What is the hit probability?
 
-To provide the user an easy to interpret measure how significant hits are, Foldseek estimates the probability of true positives (i.e. query and target are homologous) for each hit from the structural bit score.
-The probability is the fraction of TP hits (same superfamily) from TP and FP (not same fold) hits found at the score on average.
+Foldseek computes for each match a simple estimate for the probability that the match is a true positive match given its structural bit score.
+Here, hits within the same superfamily are TP, hits to another fold are FP, and hits to the same family or to another superfamily are ignored. 
+The probability is the fraction of TP hits from TP and FP hits found at the score on average.
 For this, we estimate the bit score distributions of TP and FP hits. Both score distributions were fitted on SCOPe40.
-For example, Foldseek finds around the same number of FP and TP with a score of 51 in SCOPe40, the resulting probability for a hit with score 51 is thus 50\%.
+For example, Foldseek finds around the same number of FP and TP with a score of 51 in SCOPe40. The probability for a hit with score 51 is therefore 50\%.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_dark.png">
