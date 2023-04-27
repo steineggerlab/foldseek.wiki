@@ -4,6 +4,7 @@ Foldseek User Guide
 -----------------
 - [Summary](#summary)
 - [System requirements](#system-requirements)
+- [Memory Requirement](#memory-requirement)
 - [Installation](#installation)
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
@@ -20,8 +21,6 @@ Summary
 
 System requirements
 -------------------
-
-
 Foldseek runs on modern UNIX operating systems and is tested on Linux
 and macOS. Additionally, we are providing a preview version for Windows.
 
@@ -29,6 +28,25 @@ Foldseek takes advantage of multi-core systems through OpenMP and uses the SIMD 
 Optimal performance requires a system supporting the AVX2 instruction set, however SSE4.1 and very old systems with SSE2 are also supported. It also supports the PPC64LE and ARM64 processor architectures, these require support for the AltiVec or NEON SIMD instruction sets, respectively. 
 
 To check if Foldseek supports your system execute the following commands, depending on your operating system:
+
+
+Memory Requirement
+------------------
+
+To ensure optimal performance of the software, it is important to have a machine with adequate memory (RAM) capacity. The required memory can be calculated using the following formula:
+```
+RAM Needed = (6 bytes Cα + 1 3Di byte + 1 AA byte) * (residues in the database). 
+```
+For example, for the AFDB50 dataset, the memory requirement can be calculated as:
+```
+8 byte * 54*10^6 (Seqs) * 350 (avg. protein length) = 151G`
+```
+If searching with 3Di/AA without using the `--sort-by-structure-bits 0` option, the Cα information can be disregarded. This would reduce the memory requirement for the AFDB50 dataset to:
+```
+2 bytes * 54 x 10^6 (sequences) * 350 (average protein length) = 35 GB
+```
+
+Please note that disabling the `--sort-by-structure-bits 0` option affects the final score and ranking of hits, but not the E-values themselves. Ranking alterations primarily occur for E-values less than 10^-1.
 
 #### Check system requirements under Linux
 ```
@@ -45,7 +63,6 @@ grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
 sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 ```
-
 
 Installation
 ------------
