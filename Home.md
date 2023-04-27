@@ -4,7 +4,7 @@ Foldseek User Guide
 -----------------
 - [Summary](#summary)
 - [System requirements](#system-requirements)
-- [Memory Requirement](#memory-requirement)
+- [Memory requirements](#memory-requirement)
 - [Installation](#installation)
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
@@ -47,8 +47,8 @@ sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4
 
 
 
-Memory Requirement
-------------------
+Memory requirements
+-------------------
 
 To ensure optimal performance of the software, it is important to have a machine with adequate memory (RAM) capacity. The required memory can be calculated using the following formula:
 ```
