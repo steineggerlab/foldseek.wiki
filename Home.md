@@ -56,7 +56,7 @@ RAM Needed = (6 bytes Cα + 1 3Di byte + 1 AA byte) * (residues in the database)
 ```
 For example, for the AFDB50 dataset, the memory requirement can be calculated as:
 ```
-8 byte * 54*10^6 (Seqs) * 350 (avg. protein length) = 151G`
+8 byte * 54*10^6 (Seqs) * 350 (avg. protein length) = 151G
 ```
 If searching with 3Di/AA without using the `--sort-by-structure-bits 0` option, the Cα information can be disregarded. This would reduce the memory requirement for the AFDB50 dataset to:
 ```
