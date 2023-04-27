@@ -29,6 +29,23 @@ Optimal performance requires a system supporting the AVX2 instruction set, howev
 
 To check if Foldseek supports your system execute the following commands, depending on your operating system:
 
+#### Check system requirements under Linux
+```
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+grep -q avx2 /proc/cpuinfo && echo "AVX2: Yes" || echo "AVX2: No"
+grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+# for very old systems which support neither SSE4.1 or AVX2
+grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
+```
+
+#### Check system requirements under macOS
+```
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
+sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+```
+
+
 
 Memory Requirement
 ------------------
@@ -47,22 +64,6 @@ If searching with 3Di/AA without using the `--sort-by-structure-bits 0` option, 
 ```
 
 Please note that disabling the `--sort-by-structure-bits 0` option affects the final score and ranking of hits, but not the E-values themselves. Ranking alterations primarily occur for E-values less than 10^-1.
-
-#### Check system requirements under Linux
-```
-[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
-grep -q avx2 /proc/cpuinfo && echo "AVX2: Yes" || echo "AVX2: No"
-grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
-# for very old systems which support neither SSE4.1 or AVX2
-grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
-```
-
-#### Check system requirements under macOS
-```
-[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
-sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
-sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
-```
 
 Installation
 ------------
