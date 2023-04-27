@@ -4,7 +4,7 @@ Foldseek User Guide
 -----------------
 - [Summary](#summary)
 - [System requirements](#system-requirements)
-- [Memory requirements](#memory-requirement)
+- [Memory requirements](#memory-requirements)
 - [Installation](#installation)
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
