@@ -13,6 +13,7 @@ Foldseek User Guide
     - [Searching](#searching)
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [What is the hit probability?](#what-is-the-hit-probability)
+    - [How to apply U and T to a PDB file](#how-to-apply-U-and-T-to-a-pdb-file)
 <!--- TOC END -->
 
 Summary
@@ -175,3 +176,26 @@ For example, Foldseek finds around the same number of FP and TP with a score of 
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_dark.png">
   <img src="https://raw.githubusercontent.com/wiki/steineggerlab/foldseek/resources/foldseek_score_vs_prob_light.png" alt="Relationship between score and probability in Foldseek" max-width="200px" max-height="200px" width="auto" height="auto">
 </picture>
+
+#### How to apply U and T to a PDB file
+In Foldseek we apply U and T to the target to superposition it onto the query structure. 
+Following is some awk one-liner snippet that applies the rotations to an input PDB file. 
+You have to provide `UT` as a vector of 12 values, 9 being the `U` matrix and 3 the `T` vector.
+
+```
+awk -v UT="-0.672446,0.740134,-0.004138,-0.740140,-0.672409,0.007633,0.002867,0.008196,0.999962,0.099348,-0.326414,-57.755688" 'BEGIN {split(UT, arr, ",")} {
+    if ($0 ~ /^ATOM|^HETATM/) {
+        x = $7
+        y = $8
+        z = $9
+        x_new = (x * arr[1] + y * arr[2] + z * arr[3]) + arr[10]
+        y_new = (x * arr[4] + y * arr[5] + z * arr[6]) + arr[11]
+        z_new = (x * arr[7] + y * arr[8] + z * arr[9]) + arr[12]
+        printf "%-6s%5d  %-4s%3s %s%4d    %8.3f%8.3f%8.3f%6.2f%6.2f          %2s\n", $1, $2, $3, $4, $5, $6, x_new, y_new, z_new, $11, $12, $13
+    }
+    else {
+        print $0
+    }
+}' input.pdb > output.pdb
+```
+
