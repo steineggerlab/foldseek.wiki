@@ -14,6 +14,7 @@ Foldseek User Guide
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [What is the hit probability?](#what-is-the-hit-probability)
     - [How to apply U and T to a PDB file](#how-to-apply-U-and-T-to-a-pdb-file)
+    - [Efficient pairwise alignment of given PDB pairs](#efficient-pairwise-alignment-of-given-pdb-pairs)
 <!--- TOC END -->
 
 Summary
@@ -199,3 +200,31 @@ awk -v UT="-0.672446,0.740134,-0.004138,-0.740140,-0.672409,0.007633,0.002867,0.
 }' input.pdb > output.pdb
 ```
 
+### Efficient pairwise alignment of given PDB pairs
+
+You can make a your own prefiltering database to tell the `structurealign` module what pairs to align.
+
+```
+# assuming you have a query and target database
+foldseek createdb inputs1/ db1
+foldseek createdb inputs2/ db2
+
+# make a mapping of the accession that you want to align (check 2nd column in the dbN.lookup file)
+echo -e "d1asha_\td1b0ba_\nd1asha_\td1cg5a_\n" > to_align.tsv
+
+# convert this into the internal numeric database keys
+awk 'FNR == 1 { findex++; } \
+     findex == 1 { f1[$2] = $1; next; } \
+     findex == 2 { f2[$2] = $1; next; } \
+     $1 in f1 && $2 in f2 { print f1[$1]"\t"f2[$2]; }' \
+        db1.lookup db2.lookup <(sort -s -k1,1n to_align.tsv ) > keys.tsv
+
+# make a fake prefiltering database
+foldseek tsv2db keys.tsv pref --output-dbtype 7
+
+# foldseek alignment
+foldseek structurealign db1 db2 pref aln
+
+# m8 human readable output
+foldseek convertalis db1 db2 aln aln.m8
+```
