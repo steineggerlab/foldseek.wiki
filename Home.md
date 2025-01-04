@@ -139,7 +139,7 @@ brew install cmake gcc@11 zlib bzip2
 
 Use the following `cmake` call:
 ```
-CC="gcc-11" CXX="g++-11" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-14" CXX="g++-14" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
 ### Customizing compilation through CMake
