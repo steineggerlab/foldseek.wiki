@@ -110,7 +110,22 @@ make install
 export PATH=$(pwd)/bin/:$PATH
 ```
 
-See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you compile Foldseek on a different system than the one where it will eventually reun.
+See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you compile Foldseek on a different system than the one where it will eventually run.
+
+
+#### Compile from source for Linux with GPU support
+
+Foldseek supports GPU-accelerated protein structure search and ProstT5-based 3Di prediction. This requires an NVIDIA GPU of the Ampere generation or newer for full speed, however, also works at reduced speed for Tesla-generation GPUs. We recommend to install CUDA (>= 12.4) dependencies through Conda. The command below compiles code for multiple GPU generations. To speed up compilation, you can use `-DCMAKE_CUDA_ARCHITECTURES="native"`, to compile the code for the installed GPUs only.
+
+```
+conda create -n nvcc -c conda-forge cuda-nvcc cuda-cudart-dev libcublas-dev libcublas-static cuda-version=12.6 cmake
+conda activate nvcc
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. -DENABLE_CUDA=1 -DCMAKE_CUDA_ARCHITECTURES="75;80;86;89;90" ..
+make -j8
+make install
+export PATH=$(pwd)/bin/:$PATH
+```
 
 #### Compile from source under macOS
 
