@@ -84,6 +84,12 @@ wget https://mmseqs.com/foldseek/foldseek-linux-sse41.tar.gz
 tar xvzf foldseek-linux-sse41.tar.gz
 export PATH=$(pwd)/foldseek/bin/:$PATH
 ```
+Linux with GPU support (supports ProstT5)
+```
+wget https://mmseqs.com/foldseek/foldseek-linux-gpu.tar.gz
+tar xvzf foldseek-linux-gpu.tar.gz
+export PATH=$(pwd)/foldseek/bin/:$PATH
+```
 macOS build (universal binary with SSE4.1/AVX2/M1 NEON)
 ```
 wget https://mmseqs.com/foldseek/foldseek-osx-universal.tar.gz
