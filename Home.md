@@ -11,6 +11,7 @@ Foldseek User Guide
     - [Easy workflows](#easy-workflows)
     - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
+    - [Visualizing results with StrucTTY](#visualizing-results-with-structty)
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [What is the hit probability?](#what-is-the-hit-probability)
     - [How to apply U and T to a PDB file](#how-to-apply-U-and-T-to-a-pdb-file)
@@ -182,6 +183,38 @@ mkdir build && cd build
 cmake -DHAVE_GCS=1 -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake ..
 make -j $(nproc --all)
 ```
+
+### Visualizing results with StrucTTY
+
+[StrucTTY](https://github.com/steineggerlab/StrucTTY) is a terminal structure viewer compiled into the
+Foldseek binary. Adding `--view-structty` to `easy-search` or `easy-multimersearch` opens the results
+once the search finishes, reading the structures from the search's temporary databases.
+
+```
+foldseek easy-search query.pdb targetDir result.m8 tmp --view-structty
+foldseek easy-multimersearch queryDir targetDir result tmp --view-structty
+```
+
+An earlier result can be reopened without searching again. The target is a Foldseek database or a
+directory of structures, and the result is an `.m8` file or a multimer `_report`:
+
+```
+foldseek structty query.pdb targetDir result.m8
+```
+
+Colouring by the alignment needs the `qaln`/`taln` columns, which the 12-column default does not
+carry. Keep them with `-a --format-output query,target,fident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits,lddt,qtmscore,ttmscore,qaln,taln`.
+
+| Option | Description |
+|--------|-------------|
+| `--structty-mode` | Colour mode: `0` protein, `1` chain, `2` rainbow, `3` plddt, `4` interface, `5` conservation, `6` align, `7` align-fs, `8` align-near |
+| `--structty-ss` | Draw helices and sheets |
+
+`align` colours the aligned residues, falling back to a distance judgement when the result carries no
+alignment; `align-fs` uses only what Foldseek aligned and `align-near` only the distance.
+
+Inside the viewer, `W`/`A`/`S`/`D` move, `X`/`Y`/`Z` rotate, `R`/`F` zoom, `N`/`P` step through hits,
+`]`/`[` through queries, `C` saves a PNG and `Q` quits.
 
 Frequently Asked Questions
 --------------------------
